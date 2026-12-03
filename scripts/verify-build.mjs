@@ -25,7 +25,8 @@ check(/<link rel="canonical"/.test(html), 'canonical link');
 check(html.includes('application/ld+json'), 'JSON-LD person schema');
 check((html.match(/<h1[\s>]/g) || []).length === 1, 'exactly one <h1>');
 check(![...html.matchAll(/<a [^>]*target="_blank"[^>]*>/g)].some((m) => !m[0].includes('noopener')), 'external links use rel=noopener');
-check(hrefs.every((h) => !/github\.com/i.test(h) || /github\.com\/hemanthufcs-beep\//i.test(h)), 'GitHub links only point to this account');
+check(hrefs.every((h) => !/github\.com/i.test(h) || /github\.com\/(hemanthufcs-beep|Hemanth-UF-CS)(\/|$)/i.test(h)), 'GitHub links only point to approved accounts');
+check(!/S-HEMANTH-REDDY/i.test(html), 'no links to the old GitHub account');
 check(!/linkedin\.com|\.pdf"/i.test(html), 'no LinkedIn or PDF links');
 
 if (process.argv.includes('--external')) {

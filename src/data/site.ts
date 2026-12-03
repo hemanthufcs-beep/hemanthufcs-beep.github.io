@@ -5,9 +5,9 @@ export const site = {
   url: 'https://hemanthufcs-beep.github.io',
   title: 'Hemanth Reddy — Software Engineer',
   description:
-    'Software engineer building distributed backends, performance-critical systems code, and applied ML. 2 years shipping banking microservices at TCS; M.S. Computer Science, University of Florida.',
-  location: 'Gainesville, FL',
-  availability: 'Open to full-time SWE & ML engineering roles · open to relocation',
+    'Software engineer building distributed backends, ML infrastructure and AI systems. 3+ years across banking microservices at TCS and ML platforms at UF; M.S. Computer Science, University of Florida.',
+  location: 'Cupertino, CA',
+  availability: 'Open to full-time software, backend, ML & AI engineering roles · open to relocation',
   email: 'hemanthufcs@gmail.com',
 } as const;
 
@@ -27,8 +27,8 @@ export const proof = [
     source: 'TCS',
   },
   {
-    value: '4×',
-    label: 'throughput from a C++17 hot-path rewrite (48 → 11 ms per item)',
+    value: '4.4×',
+    label: 'lower latency from a C++17 hot-path rewrite (48 → 11 ms per item)',
     source: 'UF',
   },
   {
