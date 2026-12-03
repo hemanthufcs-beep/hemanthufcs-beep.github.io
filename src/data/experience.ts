@@ -4,6 +4,10 @@ export interface Role {
   period: string;
   location: string;
   summary: string;
+  /** Before → after improvements, drawn as paired bars. */
+  impact: { label: string; before: number; after: number; beforeText: string; afterText: string; change: string }[];
+  /** Headline counts shown as tiles. */
+  stats: { value: string; label: string }[];
   highlights: string[];
   stack: string[];
 }
@@ -15,15 +19,22 @@ export const experience: Role[] = [
     period: 'Jan 2025 — Nov 2026',
     location: 'Gainesville, FL',
     summary: 'Backend, data and ML infrastructure for a research platform used in the field.',
-    highlights: [
-      'Owned the backend and data layer: a versioned **FastAPI / PostgreSQL** REST API and registry serving **40+ ML models**, with Redis caching, structured logs and metrics.',
-      'Scaled a **Kafka**-fed multi-camera inference pipeline on **Kubernetes** from 2 to 8 workers and overlapped I/O with compute: each run **42 → 27 min (−36%)**.',
-      'Profiled with perf and GDB and rewrote the slowest stage as a **C++17** hot path (buffered I/O, cache-friendly layouts, vectorized transforms): **48 → 11 ms per item (4.4×)**.',
-      'Built **GitHub Actions CI/CD** gating every release on tests plus latency and throughput benchmarks, ending about **3 broken deploys a month**; a **C#/.NET** scheduler service automates recurring runs on Kubernetes and Azure.',
-      'Shipped a **React + TypeScript** dashboard streaming live data feeds over **WebSockets**, replacing up to an hour of manual review per run.',
-      'Trained and deployed a **CNN-LSTM** to edge devices at 5 field sites (**F1 0.87, AUC 0.91** on unseen sites, first-author paper); trained models with **multi-GPU PyTorch DDP** on the HiPerGator HPC cluster.',
+    impact: [
+      { label: 'Kafka inference run', before: 42, after: 27, beforeText: '42 min', afterText: '27 min', change: '−36%' },
+      { label: 'Per-item latency (C++ rewrite)', before: 48, after: 11, beforeText: '48 ms', afterText: '11 ms', change: '4.4× faster' },
     ],
-    stack: ['Python', 'C++17', 'C#/.NET', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Kafka', 'PyTorch', 'Docker', 'Kubernetes', 'Azure'],
+    stats: [
+      { value: '40+', label: 'ML models served via versioned API' },
+      { value: '2 → 8', label: 'Kafka workers on Kubernetes' },
+      { value: 'F1 0.87', label: 'edge model on unseen farms' },
+    ],
+    highlights: [
+      'Owns the platform backend: **FastAPI**, **PostgreSQL**, **Redis**, **C#/.NET** scheduler.',
+      'CI/CD with test + benchmark gates: about **3 fewer broken deploys a month**.',
+      'Live **React** dashboard over WebSockets replaced up to an hour of manual review.',
+      'Multi-GPU **PyTorch DDP** training on HPC; CNN-LSTM published as first author.',
+    ],
+    stack: ['Python', 'C++17', 'C#/.NET', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Redis', 'Kafka', 'PyTorch', 'Kubernetes', 'Azure'],
   },
   {
     company: 'Tata Consultancy Services',
@@ -31,15 +42,22 @@ export const experience: Role[] = [
     period: 'Jun 2022 — Jul 2024',
     location: 'India',
     summary: 'Backend and data engineering on production services for a major bank.',
-    highlights: [
-      'Built **Java / Spring Boot** REST APIs for eligibility, KYC and transaction flows at **~1,200 req/min**, and cut **p95 latency 6× (1.1 s → 180 ms)** with query-plan tuning, a composite index, removing 7 N+1 queries and Redis caching.',
-      'Moved long-running work from a monolith onto event-driven **Kafka** services with idempotent consumers, a transactional outbox and circuit breakers: user waits went **from minutes to seconds**.',
-      'Built **Python** data pipelines ingesting **25M+ records a day** from SAP, PostgreSQL, REST and streaming sources with schema validation, deduplication and retries, serving **1,500+ users**.',
-      'Cut recurring production failures **45%** with structured logging, metrics, automated validation and deployment checks, shipped through canary releases and feature flags.',
-      'Primary on-call for **14 production incidents**; built a dependency-graph alert-correlation tool (**BFS + Union-Find**) that pointed triage to the failing service.',
-      'Reviewed code and mentored junior engineers; built React dashboards for service throughput, latency and error rates.',
+    impact: [
+      { label: 'p95 API latency', before: 1100, after: 180, beforeText: '1.1 s', afterText: '180 ms', change: '6× faster' },
+      { label: 'Recurring production failures', before: 100, after: 55, beforeText: '100%', afterText: '55%', change: '−45%' },
     ],
-    stack: ['Java', 'Spring Boot', 'Python', 'SQL', 'PostgreSQL', 'Kafka', 'Redis', 'AWS', 'Docker', 'React', 'JUnit'],
+    stats: [
+      { value: '25M+', label: 'records ingested per day' },
+      { value: '~1,200', label: 'requests / min on core APIs' },
+      { value: '14', label: 'incidents resolved as primary on-call' },
+    ],
+    highlights: [
+      '**Java / Spring Boot** APIs for KYC, eligibility and transactions.',
+      'Monolith → event-driven **Kafka** services with idempotency and outbox: waits went from minutes to seconds.',
+      '**Python** data pipelines with validation, dedup and retries for 1,500+ users.',
+      'Built a **BFS + Union-Find** alert-correlation tool; mentored junior engineers.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Python', 'SQL', 'PostgreSQL', 'Kafka', 'Redis', 'AWS', 'Docker', 'React'],
   },
 ];
 

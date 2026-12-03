@@ -1,5 +1,27 @@
+export type Tag = 'backend' | 'ai' | 'systems' | 'security' | 'quant';
+
+export const tagLabels: Record<Tag, string> = {
+  backend: 'Backend & distributed',
+  ai: 'AI / ML',
+  systems: 'Systems & performance',
+  security: 'Security',
+  quant: 'Quant',
+};
+
+export interface Chart {
+  title: string;
+  note?: string;
+  kind?: 'bars' | 'columns';
+  max?: number;
+  rows: { label: string; value: number; display: string; highlight?: boolean }[];
+}
+
 export interface Project {
   slug: string;
+  /** One short line shown on the card. */
+  tagline: string;
+  tags: Tag[];
+  chart?: Chart;
   name: string;
   kind: string;
   summary: string;
@@ -22,8 +44,11 @@ export const repoUrl = (repo: string) => `https://github.com/${githubUser}/${rep
 export const projects: Project[] = [
   {
     slug: 'titan-exchange',
+    tagline: 'Exchange simulator + NASDAQ ITCH 5.0 feed in C++20. Fast, deterministic, crash-safe.',
+    tags: ['systems', 'quant'],
+    chart: { title: 'Throughput, M ops/s', note: 'higher is better', rows: [ { label: 'Commands · std::map', value: 10.8, display: '10.8' }, { label: 'Commands · flat book', value: 41.9, display: '41.9', highlight: true }, { label: 'ITCH rebuild · std::map', value: 10.4, display: '10.4' }, { label: 'ITCH rebuild · flat book', value: 33.2, display: '33.2', highlight: true } ] },
     name: 'TitanExchange',
-    kind: 'Low-latency trading systems · C++20',
+    kind: 'Trading systems',
     summary: 'An exchange simulator and NASDAQ ITCH 5.0 book-reconstruction engine with deterministic matching, journaled crash recovery and a wait-free SPSC pipeline.',
     problem:
       'Order books are easy to write and hard to trust: does the fast book do exactly what the simple one does, does an acknowledged order survive a crash, and does a benchmark number mean what it appears to mean?',
@@ -35,18 +60,21 @@ export const projects: Project[] = [
       'Found a p99 thirty times the median caused by the order-id hash and fixed it with Robin Hood ordering; the performance report also documents the experiments that failed.',
     ],
     results: [
-      { value: '14.6 ns', label: 'insert, vs 46.4 ns for std::map' },
-      { value: '33.2 M/s', label: 'real ITCH decode + book rebuild' },
+      { value: '14.6 ns', label: 'per order insert' },
+      { value: '33.2 M/s', label: 'real ITCH book rebuild' },
       { value: '178 M/s', label: 'wait-free SPSC ring' },
     ],
-    resultsNote: 'Apple M3, medians of 7 runs',
+    resultsNote: 'Apple M3',
     stack: ['C++20', 'CMake', 'TCP / UDP', 'Lock-free SPSC', 'ITCH 5.0', 'Python'],
     repo: 'TitanExchange',
   },
   {
     slug: 'alphaforge',
+    tagline: 'Do order-book signals survive latency and trading costs? A leakage-free answer.',
+    tags: ['quant', 'ai'],
+    chart: { title: 'Predictive signal (IC) vs. latency', note: 'decays fast', kind: 'columns', rows: [ { label: '0 ms', value: 0.36, display: '0.36' }, { label: '1 ms', value: 0.24, display: '0.24' }, { label: '100 ms', value: 0.14, display: '0.14' }, { label: '1 s', value: 0.02, display: '0.02' } ] },
     name: 'AlphaForge',
-    kind: 'Quant research · market microstructure',
+    kind: 'Quant research',
     summary: 'A research engine testing whether order-book signals survive costs, latency and adverse selection, with leakage-free validation and a locked test day.',
     problem:
       'Most backtests leak the future or ignore latency and fees. The honest question is how much sub-second predictability remains once you account for both.',
@@ -58,9 +86,9 @@ export const projects: Project[] = [
       'Reported the negative result: signal is strong at 1 s but no trading policy was profitable after costs.',
     ],
     results: [
-      { value: '0.36', label: 'IC at 1 s (0.24 on locked test day)' },
-      { value: '0.54', label: 'R² of order-flow imbalance (Cont et al. replication)' },
-      { value: '167×', label: 'C++ feature speed vs Python' },
+      { value: '0.36', label: 'signal IC at 1 s' },
+      { value: '0.54', label: 'order-flow R² (replicated)' },
+      { value: '167×', label: 'faster features in C++' },
     ],
     resultsNote: 'Nasdaq BX data',
     stack: ['Python', 'C++20', 'pybind11', 'PyTorch', 'scikit-learn', 'Parquet'],
@@ -68,8 +96,11 @@ export const projects: Project[] = [
   },
   {
     slug: 'nanoserve',
+    tagline: 'A GPT built from scratch, grown into a training + serving platform on real GPUs.',
+    tags: ['ai', 'systems'],
+    chart: { title: 'Decode throughput, tokens/s', note: 'RTX 4090 · 128 slots', rows: [ { label: 'Eager PyTorch', value: 32713, display: '32.7k' }, { label: 'CUDA-graph decode', value: 61584, display: '61.6k', highlight: true } ] },
     name: 'nanoserve',
-    kind: 'LLM training & serving platform',
+    kind: 'LLM platform',
     summary: 'A GPT built from scratch and grown into a serving platform: slot KV cache, continuous batching, CUDA-graph decode, multi-LoRA, DPO, int8 and a failover gateway.',
     problem:
       'Serving frameworks hide where LLM latency and cost actually go. Building every layer, from the model to the gateway, makes each trade-off measurable on real GPUs.',
@@ -81,9 +112,9 @@ export const projects: Project[] = [
       'Documented the negatives too: int8 is 22% slower without a fused GEMM, and heterogeneous DDP is slower than the 4090 alone.',
     ],
     results: [
-      { value: '61.6k', label: 'tok/s with CUDA-graph decode' },
-      { value: '1,479', label: 'req/s across 2 GPUs, p99 82 ms' },
-      { value: '0', label: 'failed of 38,412 requests with a server SIGKILLed' },
+      { value: '61.6k', label: 'tokens / sec decode' },
+      { value: '1,479', label: 'req / sec, p99 82 ms' },
+      { value: '0', label: 'failed requests when a GPU server died' },
     ],
     resultsNote: 'RTX 3090 + 4090',
     stack: ['Python', 'PyTorch', 'CUDA graphs', 'FastAPI', 'LoRA / DPO', 'Prometheus', 'Kubernetes'],
@@ -91,6 +122,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'agent-shield',
+    tagline: 'Security gateway for AI agents: blocks prompt injection and redacts secrets in-line.',
+    tags: ['security', 'ai', 'backend'],
+    chart: { title: 'Detection quality, 8,065 held-out samples', max: 1, rows: [ { label: 'Precision', value: 0.98, display: '0.980', highlight: true }, { label: 'F1', value: 0.952, display: '0.952', highlight: true }, { label: 'Recall', value: 0.925, display: '0.925', highlight: true } ] },
     name: 'AgentShield',
     kind: 'AI security gateway',
     summary: 'A security gateway for AI agents: prompt-injection detection, streaming secret redaction, MCP tool authorization and fail-closed multi-tenant policy.',
@@ -104,16 +138,19 @@ export const projects: Project[] = [
       'Fails closed when inspection is unavailable; distributed GCRA rate limiting in a single Redis Lua call.',
     ],
     results: [
-      { value: '0.952', label: 'F1 on 8,065 held-out samples' },
+      { value: '0.952', label: 'F1 score' },
       { value: '0.69%', label: 'false-positive rate' },
-      { value: '19–36 ms', label: 'p95 gateway overhead' },
+      { value: '19–36 ms', label: 'p95 overhead' },
     ],
-    resultsNote: 'Apple M3, CPU inference',
+    resultsNote: 'CPU inference',
     stack: ['Go', 'Python', 'PyTorch', 'FastAPI', 'PostgreSQL', 'Redis', 'React', 'Kubernetes'],
     repo: 'agent-shield',
   },
   {
     slug: 'threat-stream',
+    tagline: 'Streaming threat detection: Kafka → Go detectors → ClickHouse, crash-tested.',
+    tags: ['security', 'backend'],
+    chart: { title: 'Detection latency, ingest → alert (ms)', note: '1M events', rows: [ { label: 'p50', value: 12, display: '12 ms', highlight: true }, { label: 'p95', value: 56, display: '56 ms', highlight: true } ] },
     name: 'ThreatStream',
     kind: 'Distributed threat detection',
     summary: 'A streaming SIEM pipeline: Kafka to Go workers running Sigma rules, sliding-window correlation and anomaly ML, stored in ClickHouse, with evidence-cited LLM investigation.',
@@ -128,7 +165,7 @@ export const projects: Project[] = [
     ],
     results: [
       { value: '~9,970', label: 'events / sec end to end' },
-      { value: '0', label: 'acked events lost with workers SIGKILLed' },
+      { value: '0', label: 'events lost in crash test' },
       { value: '18 / 18', label: 'attack scenarios detected' },
     ],
     resultsNote: '1M events, one machine',
@@ -137,6 +174,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'hostname-agent',
+    tagline: 'LLM agent that diagnoses and onboards custom hostnames. Deployed on Cloudflare.',
+    tags: ['ai', 'backend'],
+    chart: { title: 'Live model eval pass rate', max: 1, rows: [ { label: 'First version', value: 0.833, display: '10 / 12' }, { label: 'With tool policy', value: 1, display: '20 / 20', highlight: true } ] },
     name: 'Cloudflare Hostname Agent',
     kind: 'AI agent on the edge',
     summary: 'An AI agent that onboards, diagnoses and safely removes Cloudflare for SaaS custom hostnames, built on the Agents SDK, Durable Objects, Workflows and Workers AI.',
@@ -151,7 +191,7 @@ export const projects: Project[] = [
     ],
     results: [
       { value: '20 / 20', label: 'live model eval, 4 runs' },
-      { value: '109', label: 'tests incl. real Durable Objects' },
+      { value: '109', label: 'automated tests' },
     ],
     resultsNote: 'Deployed on Workers',
     stack: ['TypeScript', 'Cloudflare Workers', 'Durable Objects', 'Workflows', 'Workers AI'],
@@ -160,6 +200,8 @@ export const projects: Project[] = [
   },
   {
     slug: 'quick-chat',
+    tagline: 'Real-time chat that scales across servers with Redis Pub/Sub.',
+    tags: ['backend'],
     name: 'QuickChat',
     kind: 'Real-time messaging backend',
     summary: 'Horizontally scalable WebSocket messaging in Go, with Redis Pub/Sub as the cross-instance bus.',
@@ -183,6 +225,9 @@ export const projects: Project[] = [
   },
   {
     slug: 'gpu-kernels',
+    tagline: 'Hand-written Triton and CUDA kernels, measured against PyTorch.',
+    tags: ['ai', 'systems'],
+    chart: { title: 'Softmax bandwidth vs. PyTorch', note: 'RTX 3090 · 8192×4096', max: 1, rows: [ { label: 'PyTorch', value: 1, display: '1.00×' }, { label: 'My fused kernel', value: 0.88, display: '0.88×', highlight: true } ] },
     name: 'GPU Kernels for DL',
     kind: 'Performance engineering',
     summary: 'Tiled matmul, fused softmax and parallel reduction in Triton and CUDA C++, benchmarked against cuBLAS and PyTorch.',

@@ -4,6 +4,8 @@ export interface Paper {
   status: 'Published' | 'Submitted';
   venue: string;
   summary: string;
+  /** One line shown on the card. */
+  short: string;
   method: string[];
   finding?: string;
   doi?: string;
@@ -15,6 +17,7 @@ export const papers: Paper[] = [
     authors: 'H. R. Sankaramaddi, W. S. Lee, N. A. Peres',
     status: 'Published',
     venue: 'Journal of Biosystems Engineering · 51(1) · 2026',
+    short: 'A camera + CNN-LSTM replaces unreliable leaf-wetness sensors on strawberry farms.',
     summary:
       'Replaced unreliable leaf-wetness sensors with a camera and a ConvLSTM sequence model (CBAM attention, focal loss): 97% validation accuracy, beating a CNN-only baseline.',
     method: [
@@ -30,6 +33,7 @@ export const papers: Paper[] = [
     authors: 'H. R. Sankaramaddi, W. S. Lee, K. Kim, Y. Hong',
     status: 'Published',
     venue: 'Sensors · 26(6), 1775 · 2026',
+    short: 'Review of SfM, LiDAR, NeRF, Gaussian Splatting and 3D foundation models for crops.',
     summary:
       'Compares SfM/MVS, LiDAR, NeRF, 3D Gaussian Splatting and 3D foundation models on accuracy, speed and field robustness; argues for hybrid foundation-model + geometry pipelines.',
     method: [
@@ -46,6 +50,7 @@ export const papers: Paper[] = [
     authors: 'H. R. Sankaramaddi, W. S. Lee, K. Kim, Y. Hong',
     status: 'Submitted',
     venue: 'Journal manuscript · under review',
+    short: 'Estimating weed height and volume from one photo to choose herbicide rates.',
     summary:
       'Benchmarks monocular depth pipelines for estimating weed height and volume from one RGB photo, with a conformal decision rule for choosing herbicide label rates.',
     method: [

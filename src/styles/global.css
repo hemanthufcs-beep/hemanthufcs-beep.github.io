@@ -173,6 +173,9 @@
     background: var(--bg-sunken);
     border: 1px solid var(--line);
     white-space: nowrap;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .card {
@@ -220,4 +223,33 @@
   .no-print {
     display: none !important;
   }
+}
+
+/* Neutral reference bars in charts (baseline / comparison). Values are always printed beside them. */
+.bar-base {
+  background: color-mix(in oklab, var(--fg-subtle) 55%, var(--bg-raised));
+}
+
+.filter-btn {
+  height: 2rem;
+  padding-inline: 0.85rem;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--fg-muted);
+  border: 1px solid var(--line-strong);
+  background: var(--bg-raised);
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+.filter-btn:hover {
+  color: var(--fg);
+  border-color: var(--fg-subtle);
+}
+.filter-btn[aria-pressed='true'] {
+  background: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+.project-card[hidden] {
+  display: none;
 }
