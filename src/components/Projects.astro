@@ -27,7 +27,7 @@ const tags = Object.keys(tagLabels) as Tag[];
     {
       moreProjects.map((p) => (
         <li class="card p-4" data-reveal>
-          <h4 class="text-[15px] font-semibold tracking-tight">
+          <h4 class="text-[17px] font-semibold tracking-tight">
             {p.repo ? (
               <a href={repoUrl(p.repo)} target="_blank" rel="noopener noreferrer" class="hover:text-accent">
                 {p.name} <span class="text-subtle">↗</span>
@@ -36,14 +36,14 @@ const tags = Object.keys(tagLabels) as Tag[];
               p.name
             )}
           </h4>
-          <p class="mt-1 text-sm leading-relaxed text-pretty text-muted">{p.description}</p>
-          <p class="mt-2.5 font-mono text-[11px] text-subtle">{p.stack.join(' · ')}</p>
+          <p class="mt-1 text-[15px] leading-relaxed text-pretty text-muted">{p.description}</p>
+          <p class="mt-2.5 font-mono text-[12.5px] text-subtle">{p.stack.join(' · ')}</p>
         </li>
       ))
     }
   </ul>
 
-  <p class="mt-8 text-sm text-muted">
+  <p class="mt-8 text-[15px] text-muted">
     All code on GitHub:
     <a href={`https://github.com/${githubUser}`} target="_blank" rel="noopener noreferrer" class="link">github.com/{githubUser}</a>
   </p>

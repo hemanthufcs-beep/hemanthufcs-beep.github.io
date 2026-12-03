@@ -8,7 +8,7 @@ import { skills } from '../data/skills';
     {
       skills.map((s) => (
         <div class="card p-5" data-reveal>
-          <h3 class="text-sm font-semibold tracking-tight">{s.group}</h3>
+          <h3 class="text-[15px] font-semibold tracking-tight">{s.group}</h3>
           <ul class="mt-3 flex flex-wrap gap-1.5">
             {s.items.map((i) => <li class="chip">{i}</li>)}
           </ul>

@@ -5,7 +5,7 @@ import { proof, site } from '../data/site';
 
 <section id="top" aria-labelledby="hero-title" class="relative pt-12 pb-14 sm:pt-20 sm:pb-20">
   <div class="container-page">
-    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-raised py-1 pr-3 pl-2.5 text-xs text-muted">
+    <p class="inline-flex items-center gap-2 rounded-full border border-line bg-raised py-1 pr-3 pl-2.5 text-[13px] text-muted">
       <span class="relative flex size-2">
         <span class="absolute inline-flex size-full animate-ping rounded-full bg-ok opacity-40 motion-reduce:hidden"></span>
         <span class="relative inline-flex size-2 rounded-full bg-ok"></span>
@@ -18,7 +18,7 @@ import { proof, site } from '../data/site';
       <span class="block text-muted">Software engineer: backend & distributed systems, ML infrastructure, AI.</span>
     </h1>
 
-    <p class="mt-6 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+    <p class="mt-6 max-w-2xl text-xl leading-relaxed text-pretty text-muted">
       <strong>3+ years</strong> shipping production software: banking backends at <strong>TCS</strong>, ML platforms at the
       <strong>University of Florida</strong>. M.S. Computer Science (3.80 GPA), two first-author papers.
     </p>
@@ -35,9 +35,9 @@ import { proof, site } from '../data/site';
       {
         proof.map((p) => (
           <div class="flex flex-col gap-2 bg-raised p-4 sm:p-5">
-            <dt class="order-2 text-xs leading-snug sm:text-sm text-pretty text-muted">{p.label}</dt>
+            <dt class="order-2 text-[13px] leading-snug sm:text-[15px] text-pretty text-muted">{p.label}</dt>
             <dd class="order-1 flex items-baseline justify-between gap-3">
-              <span class="font-mono text-xl font-medium sm:text-2xl tracking-tight whitespace-nowrap tabular-nums">{p.value}</span>
+              <span class="font-mono text-2xl font-medium sm:text-3xl tracking-tight whitespace-nowrap tabular-nums">{p.value}</span>
               <span class="eyebrow hidden sm:inline">{p.source}</span>
             </dd>
           </div>
